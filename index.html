@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Touch &amp; See</title>
+<meta name="description" content="A calm cause and effect game for touch screens, keyboards and switches.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#bfe4fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Touch &amp; See">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main id="home">
+  <h1>Touch &amp; See</h1>
+
+  <form id="setup">
+    <fieldset class="effects">
+      <legend>What happens</legend>
+      <label><input type="radio" name="effect" value="balloons"><span class="pic" data-pic="balloons"></span><b>Balloons</b></label>
+      <label><input type="radio" name="effect" value="animals"><span class="pic" data-pic="animals"></span><b>Animals</b></label>
+      <label><input type="radio" name="effect" value="pip"><span class="pic" data-pic="pip"></span><b>Pip</b></label>
+    </fieldset>
+
+    <fieldset class="stages">
+      <legend>How to play</legend>
+      <label><input type="radio" name="stage" value="1"><b>1. Touch anywhere</b><small>Every press works. Touch, mouse, key or switch.</small></label>
+      <label><input type="radio" name="stage" value="2"><b>2. Find the button</b><small>The sun moves around. Touch or mouse only.</small></label>
+      <label><input type="radio" name="stage" value="3"><b>3. Find all buttons</b><small>Press every sun, in any order. Touch or mouse only.</small></label>
+      <label><input type="radio" name="stage" value="4"><b>4. Drag the button</b><small>Drag the sun to the ring. Touch or mouse only.</small></label>
+      <div id="howmany" role="group" aria-labelledby="howmany-label" hidden>
+        <b id="howmany-label">How many buttons?</b>
+        <button type="button" id="fewer" aria-label="Fewer buttons">−</button>
+        <output id="buttons" aria-live="polite"></output>
+        <button type="button" id="more" aria-label="More buttons">+</button>
+      </div>
+    </fieldset>
+
+    <button id="play" type="submit">Play</button>
+
+    <fieldset class="settings">
+      <legend>Settings</legend>
+      <label><input type="checkbox" role="switch" name="sound"><b>Sound</b></label>
+      <label><input type="checkbox" role="switch" name="voice"><b>Voice</b></label>
+      <label><input type="checkbox" role="switch" name="big"><b>Bigger button</b></label>
+      <label><input type="checkbox" role="switch" name="calm"><b>Less movement</b></label>
+      <label><input type="checkbox" role="switch" name="dark"><b>Dark background</b></label>
+      <label><input type="checkbox" role="switch" name="lock"><b>Hold to leave</b></label>
+      <button type="button" id="fullscreen" hidden>Full screen</button>
+    </fieldset>
+  </form>
+
+  <details>
+    <summary>Tips for grown-ups</summary>
+    <ul>
+      <li>Start at stage 1. Press once yourself, then pause and give the child plenty of time.</li>
+      <li>To leave a game, hold the back button for a second, or press Escape on a keyboard.</li>
+      <li>On an iPad, add this page to the Home Screen from the Share menu to hide the browser bars.</li>
+      <li>Guided Access (Settings, Accessibility) keeps an iPad from leaving the game by accident.</li>
+      <li>A switch interface works if it sends a key such as Space or Enter. Use stage 1.</li>
+      <li>Presses are counted on screen only. Nothing is recorded or sent anywhere.</li>
+    </ul>
+  </details>
+
+  <footer>Version 1.0.0</footer>
+</main>
+
+<section id="game" tabindex="-1" aria-label="Game" hidden>
+  <div id="layer" aria-hidden="true"></div>
+  <svg id="trail" aria-hidden="true" hidden><line/></svg>
+  <div id="goal" aria-hidden="true" hidden><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88"/></svg></div>
+  <div id="targets" aria-hidden="true"></div>
+  <header>
+    <button id="exit" type="button" aria-label="Back to menu">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle class="track" cx="32" cy="32" r="28"/><circle class="ring" cx="32" cy="32" r="28" pathLength="100"/>
+        <path d="M37 20 25 32l12 12"/>
+      </svg>
+    </button>
+    <p id="hint"></p>
+    <p id="count"></p>
+  </header>
+</section>
+
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

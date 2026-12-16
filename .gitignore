@@ -1,0 +1,26 @@
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+.directory
+.Trash-*/
+*~
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python (serve.py)
+__pycache__/
+*.pyc
+.venv/
+
+# Logs and local secrets
+*.log
+.env
+.env.*
+
+# Claude Code personal settings
+.claude/settings.local.json
