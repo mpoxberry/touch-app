@@ -1,0 +1,148 @@
+:root {
+  --sky: #bfe4fb;
+  --panel: #ffffff;
+  --ink: #14304d;
+  --soft: #40607e;
+  --line: #7fa6c4;
+  --accent: #c8371b;
+  --sun: #ff9d1c;
+  --t: 30vmin;
+  color-scheme: light;
+  font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Nunito, system-ui, sans-serif;
+}
+:root.dark {
+  --sky: #0b1622;
+  --panel: #17293b;
+  --ink: #ffffff;
+  --soft: #b7cbdd;
+  --line: #57758f;
+  --accent: #ffc12e;
+  color-scheme: dark;
+}
+:root.big { --t: 48vmin; }
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html { background: var(--sky); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: var(--sky); font-size: 18px; line-height: 1.35; touch-action: manipulation; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- menu ---------- */
+#home {
+  max-width: 1000px; margin: auto;
+  padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+h1 { margin: 0 0 14px; font-size: clamp(34px, 6vw, 54px); line-height: 1.05; }
+fieldset { border: 0; margin: 0 0 20px; padding: 0; min-width: 0; display: grid; gap: 12px; }
+legend { padding: 0; margin-bottom: 8px; font-weight: 700; color: var(--soft); }
+.effects { grid-template-columns: repeat(3, 1fr); }
+.stages { grid-template-columns: repeat(4, 1fr); }
+label { cursor: pointer; user-select: none; -webkit-user-select: none; }
+
+.effects label, .stages label {
+  position: relative; background: var(--panel); border: 4px solid transparent; border-radius: 22px; padding: 14px;
+}
+.effects label { display: flex; flex-direction: column; align-items: center; font-size: 22px; }
+.effects input, .stages input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.effects label:has(:checked), .stages label:has(:checked) { border-color: var(--accent); }
+.effects label:has(:checked)::after, .stages label:has(:checked)::after {
+  content: "✓"; position: absolute; top: -10px; right: -6px; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--accent); color: var(--panel); font-weight: 800; font-size: 20px;
+}
+label:has(:focus-visible) { outline: 4px solid var(--ink); outline-offset: 3px; }
+.pic { height: clamp(84px, 17vmin, 160px); aspect-ratio: 1; max-width: 100%; }
+.pic svg { width: 100%; height: 100%; display: block; }
+.stages b { display: block; font-size: 20px; }
+.stages small { font-size: 16px; color: var(--soft); }
+
+#howmany { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 20px; }
+#howmany button {
+  flex: none; width: 60px; height: 60px; border: 3px solid var(--ink); border-radius: 50%; background: var(--panel); color: var(--ink);
+  font: inherit; font-size: 32px; font-weight: 700; line-height: 1; padding: 0; cursor: pointer; touch-action: manipulation;
+}
+#howmany button:disabled { opacity: .35; cursor: default; }
+#howmany output { min-width: 44px; text-align: center; font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+#play {
+  display: block; width: 100%; min-height: 84px; margin: 0 0 24px; border: 0; border-radius: 26px;
+  background: var(--accent); color: var(--panel); font-family: inherit; font-weight: 800; font-size: 36px; line-height: 1; cursor: pointer;
+}
+#play:active { transform: scale(.985); }
+
+.settings { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 28px; }
+.settings label { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 2px solid var(--line); }
+.settings b { order: -1; font-weight: 600; }
+.settings input {
+  appearance: none; -webkit-appearance: none; position: relative; width: 58px; height: 34px; margin: 0; border-radius: 17px;
+  background: var(--panel); border: 3px solid var(--soft); cursor: pointer; flex: none;
+}
+.settings input::after { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--soft); transition: transform .15s; }
+.settings input:checked { background: var(--accent); border-color: var(--accent); }
+.settings input:checked::after { transform: translateX(24px); background: var(--panel); }
+#fullscreen { min-height: 52px; border: 3px solid var(--ink); border-radius: 16px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+details ul { margin: 0; padding-left: 22px; max-width: 68ch; }
+details li { margin-bottom: 8px; }
+#home footer { margin-top: 16px; font-size: 16px; color: var(--soft); }
+
+@media (max-width: 900px) { .stages { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .stages label { padding: 12px; }
+  .stages b { font-size: 18px; }
+  .effects label { padding: 10px 4px; font-size: 18px; }
+}
+
+/* ---------- game ---------- */
+body.playing { overflow: hidden; }
+#game {
+  position: fixed; inset: 0; overflow: hidden; background: var(--sky); outline: none; cursor: pointer;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+#layer { position: absolute; inset: 0; pointer-events: none; }
+#game header {
+  position: absolute; inset: 0 0 auto; display: flex; align-items: center; gap: 16px; pointer-events: none;
+  padding: max(14px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+  color: var(--soft); font-weight: 600;
+}
+#game header p { margin: 0; }
+#game header #count { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#exit { pointer-events: auto; width: 60px; height: 60px; padding: 0; border: 0; background: none; border-radius: 50%; flex: none; touch-action: none; cursor: pointer; }
+#exit svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+#exit circle, #exit path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+#exit .track { fill: var(--panel); stroke: var(--line); }
+#exit .ring { stroke: var(--accent); stroke-dasharray: 0 100; transform: rotate(-90deg); transform-origin: center; opacity: 0; }
+#exit.holding .ring { opacity: 1; stroke-dasharray: 100 100; transition: stroke-dasharray 1s linear; }
+
+/* Position is a fraction of the free space, so rotating the tablet never pushes it off screen. */
+/* --s is the size the game works out when several suns, or a sun and a ring, have to fit. */
+.target, #goal {
+  --w: var(--s, var(--t));
+  --top: 90px;
+  position: absolute; width: var(--w); height: var(--w); pointer-events: none;
+  left: calc(var(--fx, .5) * (100% - var(--w)));
+  top: calc(var(--top) + var(--fy, .5) * (100% - var(--w) - var(--top) - 12px));
+}
+.target svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.rays { transform-origin: 100px 100px; transition: transform .35s, opacity .35s; }
+.face { fill: var(--sun); transition: fill .25s; }
+.sleep { display: none; }
+.target.asleep .rays { transform: scale(.6); opacity: 0; }
+.target.asleep .face { fill: #8b98a5; }
+.target.asleep .wake { display: none; }
+.target.asleep .sleep { display: inline; }
+:root:not(.calm) .target:not(.asleep) svg { animation: beat 1.3s ease-in-out infinite; }
+@keyframes beat { 50% { transform: scale(1.07); } }
+
+.target.held .face { stroke: var(--panel); stroke-width: 8; }
+:root:not(.calm) .target.held svg { animation: none; transform: scale(1.1); }
+#targets { position: absolute; inset: 0; pointer-events: none; }
+#goal svg { width: 100%; height: 100%; display: block; }
+#goal circle { fill: var(--panel); fill-opacity: .55; stroke: var(--accent); stroke-width: 9; stroke-dasharray: 24 15.5; }
+#trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#trail line { stroke: var(--soft); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 0 28; }
+
+.fx { position: absolute; }
+.fx svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.fx figcaption { text-align: center; font-weight: 800; font-size: clamp(30px, 8vmin, 72px); line-height: 1.2; color: var(--ink); }
+figure { margin: 0; }
+.bit { position: absolute; will-change: transform; }
